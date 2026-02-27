@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post List</title>
+</head>
+<body>
+    <h1>All post</h1>
+    <a href="{% url 'create_post' %}">Create New Post</a>
+    {% for post in posts %}
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.author.name }}</p>
+        <a href="{% url 'add_comment' post.id %}">Add Comment</a>
+        <h4>Comments:</h4>
+        {% for comment in post.comments.all %}
+        <p>{{ comment.text }}
+            <form action="{% url 'delete_comment' comment.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Delete Comment</button>
+            </form>
+        </p>
+        {% empty %}
+            <li>No comments yet.</li>
+        {% endfor %}
+    {% endfor %}
+</body>
+</html>
